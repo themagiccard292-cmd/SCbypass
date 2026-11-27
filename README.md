@@ -1,23 +1,25 @@
 # Claude Chat (browser extension)
 
-A Claude chat panel that lives in your browser's side panel. It talks directly to the
-Anthropic API with your own key; there is no server in between and nothing to build.
+Claude in your browser's side panel. It uses your normal claude.ai login, so there is
+no API key and nothing to configure.
 
 ## Install (Chrome, Edge, Brave, or any Chromium browser)
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and select this folder.
-3. Click the extension's toolbar icon. The chat opens in the side panel.
-4. On first run, paste your API key (from console.anthropic.com) in Settings.
+3. Click the extension's toolbar icon. Claude opens in the side panel; sign in once.
 
-## Features
+## How it works
 
-- Streaming replies with Markdown and copyable code blocks
-- Model picker (Sonnet 5.5, Opus 5.5, Fable 5.2, Haiku 5.5) and optional system prompt
-- Saved chat history, with a Stop button while a reply is streaming
-- Light and dark mode follow the system
+The panel shows `https://claude.ai/new` in a frame. claude.ai normally refuses to be
+framed, so `background.js` removes the `X-Frame-Options` / `Content-Security-Policy`
+response headers for frames requested by this extension only. Other websites still
+cannot frame claude.ai. The extension asks for access to `claude.ai` and nothing else,
+and it doesn't read your chats or credentials.
 
-## Privacy
+## Notes
 
-Your key and chats are stored in the extension's local storage in your browser only.
-The only network destination is `https://api.anthropic.com`.
+- Toolbar buttons: **New chat**, **Reload**, and **Open in a tab** (fallback if the
+  panel ever misbehaves, for example during a Cloudflare check).
+- "Continue with Google/Apple" sign-in may open a popup; email sign-in stays in the panel.
+- This depends on claude.ai's site behaviour, so a future site change could break it.
