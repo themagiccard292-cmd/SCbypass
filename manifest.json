@@ -1,12 +1,16 @@
 {
   "manifest_version": 3,
   "name": "Claude Chat",
-  "version": "2.0.0",
-  "description": "Claude in your browser's side panel. Uses your normal claude.ai login, no API key.",
-  "permissions": ["sidePanel", "declarativeNetRequest"],
+  "version": "3.0.0",
+  "description": "Claude in your browser's side panel, with an agent mode that can see and act on the current tab. Uses your claude.ai login, no API key.",
+  "permissions": ["sidePanel", "declarativeNetRequest", "scripting", "activeTab"],
   "host_permissions": ["https://claude.ai/*"],
+  "optional_host_permissions": ["<all_urls>"],
   "background": { "service_worker": "background.js" },
   "side_panel": { "default_path": "sidepanel.html" },
+  "content_scripts": [
+    { "matches": ["https://claude.ai/*"], "js": ["bridge.js"], "all_frames": true, "run_at": "document_idle" }
+  ],
   "action": { "default_title": "Open Claude" },
   "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
 }

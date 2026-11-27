@@ -10,3 +10,21 @@ button:hover { background: var(--hover); color: var(--text); }
 iframe { flex: 1; width: 100%; border: 0; background: var(--bg); }
 .hint { margin: 0; padding: 8px 12px; border-top: 1px solid var(--border); color: var(--muted); }
 .hint button { color: inherit; text-decoration: underline; padding: 0 2px; }
+
+/* agent dock */
+.dock { border-top: 1px solid var(--border); padding: 6px 8px 8px; display: flex; flex-direction: column; gap: 6px; }
+.dock[hidden] { display: none; }
+.log { max-height: 128px; overflow-y: auto; font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
+.log:empty { display: none; }
+.log-item { overflow-wrap: anywhere; }
+.log-item.ok { color: #2f8f4e; }
+.log-item.warn { color: #b7791f; }
+.log-item.err { color: #c0392b; }
+.ask { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
+.run-row { display: flex; gap: 6px; }
+.run-row input[type=text] { flex: 1; min-width: 0; font: inherit; color: var(--text); background: transparent; border: 1px solid var(--border); border-radius: 9px; padding: 7px 10px; }
+.run-row input[type=text]:focus { outline: 0; border-color: #d97757; }
+.run { background: #d97757; color: #fff; border-radius: 9px; padding: 6px 14px; font-weight: 600; }
+.run:hover { background: #c96442; color: #fff; }
+.run.stop { background: #6b6a65; }
+#btn-agent[aria-pressed="true"] { color: var(--text); background: var(--hover); }

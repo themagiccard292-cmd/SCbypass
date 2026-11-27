@@ -10,6 +10,7 @@
   <nav class="bar">
     <button id="btn-new" title="New chat">+ New chat</button>
     <span class="spacer"></span>
+    <button id="btn-agent" title="Show or hide agent controls" aria-pressed="true">Agent</button>
     <button id="btn-reload" title="Reload" aria-label="Reload">↻</button>
     <button id="btn-tab" title="Open in a tab" aria-label="Open in a tab">↗</button>
   </nav>
@@ -18,6 +19,14 @@
     Claude isn't loading here. Try <button id="hint-reload">reload</button> or
     <button id="hint-tab">open it in a tab</button>.
   </p>
+  <section id="dock" class="dock">
+    <div id="log" class="log" aria-live="polite"></div>
+    <label class="ask"><input type="checkbox" id="ask-all"> Confirm every action before it runs</label>
+    <div class="run-row">
+      <input id="task" type="text" placeholder="Tell Claude what to do on this tab…" autocomplete="off">
+      <button id="run" class="run">Run</button>
+    </div>
+  </section>
   <script src="sidepanel.js"></script>
 </body>
 </html>
