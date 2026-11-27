@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Chat</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">Claude</div>
+    <div class="actions">
+      <button id="btn-new" class="icon-btn" title="New chat" aria-label="New chat">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button id="btn-history" class="icon-btn" title="History" aria-label="History">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+      </button>
+      <button id="btn-settings" class="icon-btn" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="messages" class="messages" aria-live="polite"></main>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <footer class="composer">
+    <div class="composer-box">
+      <textarea id="input" rows="1" placeholder="Message Claude…" spellcheck="true"></textarea>
+      <button id="btn-send" class="send-btn" title="Send" aria-label="Send">
+        <svg viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg>
+      </button>
+    </div>
+    <div class="composer-meta"><span id="model-label"></span><span>Enter to send · Shift+Enter for newline</span></div>
+  </footer>
+
+  <section id="view-history" class="overlay" hidden>
+    <div class="overlay-head">
+      <h2>History</h2>
+      <button class="icon-btn close" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="history-list" class="history-list"></div>
+  </section>
+
+  <section id="view-settings" class="overlay" hidden>
+    <div class="overlay-head">
+      <h2>Settings</h2>
+      <button class="icon-btn close" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form id="settings-form" class="settings">
+      <label>Anthropic API key
+        <input id="set-key" type="password" placeholder="sk-ant-…" autocomplete="off" spellcheck="false">
+        <small>Stored only in this browser (extension local storage) and sent only to api.anthropic.com. Get one at console.anthropic.com.</small>
+      </label>
+      <label>Model
+        <select id="set-model">
+          <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (balanced)</option>
+          <option value="claude-opus-5-5">Claude Opus 5.5 (most capable)</option>
+          <option value="claude-fable-5-2">Claude Fable 5.2</option>
+          <option value="claude-haiku-5-5">Claude Haiku 5.5 (fastest)</option>
+        </select>
+      </label>
+      <label>System prompt <span class="opt">(optional)</span>
+        <textarea id="set-system" rows="4" placeholder="e.g. Keep answers short and use plain language."></textarea>
+      </label>
+      <div class="settings-actions">
+        <button type="submit" class="primary">Save</button>
+        <button type="button" id="btn-clear-all" class="danger">Delete all chats</button>
+      </div>
+      <p id="settings-status" class="status" role="status"></p>
+    </form>
+  </section>
+
+  <script src="markdown.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
